@@ -1,0 +1,30 @@
+# Hyperparameters for Stage 3: Class Imbalance & Resolution Upscaling
+# Designed for YOLO-OBB on Sentinel-2 satellite imagery
+
+lr0: 0.01        # Initial learning rate
+lrf: 0.01        # Final learning rate fraction (lr0 * lrf)
+momentum: 0.937  # SGD/Adam momentum
+weight_decay: 0.0005 # Optimizer weight decay
+warmup_epochs: 3.0   # Warmup epochs
+warmup_momentum: 0.8 # Warmup initial momentum
+box: 7.5         # Box loss gain
+cls: 0.5         # Class loss gain
+dfl: 1.5         # DFL loss gain
+angle: 2.0       # Angle loss gain for OBB
+
+# Geometric Augmentations (Rotation & Flip Invariance)
+degrees: 180.0   # Full arbitrary orientation rotation (+/- 180 deg)
+translate: 0.1   # Image translation (+/- fraction)
+scale: 0.25      # Image scale (+/- gain)
+shear: 2.0       # Image shear (+/- deg)
+perspective: 0.0 # Perspective (0.0 for satellite nadir imagery)
+flipud: 0.5      # Vertical flip probability
+fliplr: 0.5      # Horizontal flip probability
+
+# Color & Mosaic Augmentations
+hsv_h: 0.015     # HSV-Hue augmentation
+hsv_s: 0.7       # HSV-Saturation augmentation
+hsv_v: 0.4       # HSV-Value augmentation
+mosaic: 1.0      # Mosaic augmentation (combines 4 tiles)
+mixup: 0.15      # Mixup augmentation
+copy_paste: 0.1  # Segment copy-paste probability

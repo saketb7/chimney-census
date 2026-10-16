@@ -1,0 +1,8 @@
+path: C:/Users/Namish/Desktop/Overclock
+train: C:/Users/Namish/Desktop/Overclock/data/train_oversampled.txt
+val: C:/Users/Namish/Desktop/Overclock/data/dataset/val/images
+nc: 3
+names:
+  0: CFCBK
+  1: FCBK
+  2: Zigzag

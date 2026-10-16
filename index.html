@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chimney Census — Inspector Farida Khan's District Compliance Brief</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --border: #e8e4dc;
+      --border-subtle: #f2efe9;
+      --text: #262a27;
+      --text-muted: #646a62;
+      --text-faint: #989e95;
+      --stone-50: #faf9f6;
+      --stone-100: #f3efe6;
+      --stone-200: #e8e3d8;
+
+      --color-fcbk: #c94a3e;
+      --color-fcbk-bg: #fdf2f0;
+      --color-fcbk-border: #f8ceca;
+      --color-cfcbk: #c87625;
+      --color-cfcbk-bg: #fdf7ec;
+      --color-cfcbk-border: #f9e2ba;
+      --color-zigzag: #256644;
+      --color-zigzag-bg: #eff8f2;
+      --color-zigzag-border: #cbe6d4;
+
+      --shadow-sm: 0 1px 3px rgba(38, 42, 39, 0.04);
+      --shadow-md: 0 8px 24px rgba(38, 42, 39, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 20px 48px;
+    }
+
+    .app-container {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .brand-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .brand-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .meta-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--color-zigzag);
+    }
+
+    .grid-layout {
+      display: grid;
+      grid-template-columns: 440px 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 1040px) {
+      .grid-layout { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .dropzone {
+      border: 1.5px dashed var(--border);
+      border-radius: 8px;
+      padding: 22px 16px;
+      text-align: center;
+      background: var(--stone-50);
+      cursor: pointer;
+      position: relative;
+      transition: all 0.2s ease;
+    }
+
+    .dropzone:hover,
+    .dropzone.dragover {
+      background: var(--stone-100);
+      border-color: #b0aba0;
+    }
+
+    .dropzone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    .dropzone-icon {
+      font-size: 20px;
+      margin-bottom: 6px;
+      color: var(--text-muted);
+    }
+
+    .dropzone-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .dropzone-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .tile-selector-bar {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .tile-select {
+      flex: 1;
+      background: var(--stone-50);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text);
+    }
+
+    .viewport {
+      margin-top: 14px;
+      background: var(--stone-100);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .canvas-box {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      background: #c5bba8;
+    }
+
+    canvas {
+      display: block;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    .viewport-meta {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    .zoom-ctrls {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .btn-zoom {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2px 7px;
+      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .btn-zoom.active {
+      background: var(--text);
+      color: #ffffff;
+      border-color: var(--text);
+    }
+
+    .legend-bar {
+      margin-top: 14px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .legend-tag {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .legend-box {
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+    }
+
+    .tabs-bar {
+      display: flex;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+    }
+
+    .btn-tab {
+      background: none;
+      border: none;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .btn-tab.active {
+      background: var(--stone-100);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .summary-card {
+      background: var(--stone-50);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .summary-label {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .summary-val {
+      font-size: 17px;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      margin-top: 2px;
+      color: var(--text);
+    }
+
+    .brief-paper {
+      background: var(--stone-50);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .brief-topline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 10px;
+    }
+
+    .brief-district-tag {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .badge-status {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .badge-status.violation {
+      background: var(--color-fcbk-bg);
+      color: var(--color-fcbk);
+      border-color: var(--color-fcbk-border);
+    }
+
+    .badge-status.compliant {
+      background: var(--color-zigzag-bg);
+      color: var(--color-zigzag);
+      border-color: var(--color-zigzag-border);
+    }
+
+    .badge-status.clean {
+      background: var(--stone-100);
+      color: var(--text-muted);
+      border-color: var(--border);
+    }
+
+    .verdict-callout {
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 12px;
+      line-height: 1.45;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .verdict-callout.violation {
+      background: var(--color-fcbk-bg);
+      border: 1px solid var(--color-fcbk-border);
+      color: #7d261e;
+    }
+
+    .verdict-callout.compliant {
+      background: var(--color-zigzag-bg);
+      border: 1px solid var(--color-zigzag-border);
+      color: #17422c;
+    }
+
+    .verdict-callout.clean {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .verdict-callout-icon {
+      font-size: 14px;
+      line-height: 1;
+      margin-top: 2px;
+    }
+
+    .brief-section-title {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .brief-detections-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .detection-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+    }
+
+    .detection-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot-indicator {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    .detection-name {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .detection-dim {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .detection-conf {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--stone-100);
+      color: var(--text);
+    }
+
+    .csv-container {
+      background: var(--stone-50);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .csv-topline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .csv-table-wrap {
+      max-height: 200px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+    }
+
+    .csv-raw-block {
+      background: #1c1f1d;
+      color: #e5e8e3;
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      line-height: 1.5;
+      max-height: 100px;
+      overflow-y: auto;
+      white-space: pre;
+    }
+
+    .action-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .btn-action {
+      background: var(--stone-100);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-action:hover { background: var(--stone-200); }
+
+    .btn-action.primary {
+      background: var(--text);
+      color: #ffffff;
+      border-color: var(--text);
+    }
+
+    .patrol-table-wrap {
+      max-height: 260px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+      text-align: left;
+    }
+
+    th {
+      background: var(--stone-100);
+      color: var(--text-muted);
+      padding: 7px 9px;
+      font-weight: 600;
+      font-family: 'JetBrains Mono', monospace;
+      position: sticky;
+      top: 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 7px 9px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    tr:hover { background: var(--stone-50); }
+
+    .endpoint-bar {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .endpoint-input {
+      background: var(--stone-50);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 4px 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text);
+      width: 250px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    <header>
+      <div>
+        <h1 class="brand-title">Chimney Census</h1>
+        <p class="brand-desc">Inspector Farida Khan's District Compliance Brief · Sentinel-2 YOLO-OBB Auditor</p>
+      </div>
+      <div class="meta-pills">
+        <span class="pill"><span class="dot"></span> 10m/px · 128×128 Sentinel-2</span>
+        <span class="pill">Validation Benchmark: 63.0% mAP@0.5</span>
+        <span class="pill">Study Sector: ~3,000 km² (Demo Area)</span>
+      </div>
+    </header>
+
+    <div class="grid-layout">
+      <!-- Left Column: Satellite Viewer -->
+      <section class="card">
+        <div class="card-title">
+          <span>Satellite Ingestion</span>
+          <span id="speedMetric" style="font-size: 11px; font-family: 'JetBrains Mono', monospace; color: var(--text-muted);">Inference: Idle</span>
+        </div>
+
+        <!-- Primary Dropzone for Multi-file Input -->
+        <div class="dropzone" id="dropArea">
+          <input type="file" id="fileInput" accept="image/*" multiple>
+          <div class="dropzone-icon">⬚</div>
+          <div class="dropzone-text">Drop 128×128 Sentinel-2 RGB Tiles Here</div>
+          <div class="dropzone-sub">or click to browse multiple images</div>
+        </div>
+
+        <div class="tile-selector-bar">
+          <span>Active Tile:</span>
+          <select id="tileSelect" class="tile-select">
+            <option value="">No tiles loaded</option>
+          </select>
+        </div>
+
+        <div class="viewport">
+          <div class="canvas-box">
+            <canvas id="satCanvas" width="128" height="128" style="width: 256px; height: 256px;"></canvas>
+          </div>
+
+          <div class="viewport-meta">
+            <span id="coordTag" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-muted);">Tile ID: No image loaded</span>
+            <div class="zoom-ctrls">
+              <span style="font-size: 10.5px; color: var(--text-muted); margin-right: 2px;">Zoom:</span>
+              <button class="btn-zoom" data-zoom="1">1×</button>
+              <button class="btn-zoom active" data-zoom="2">2×</button>
+              <button class="btn-zoom" data-zoom="3">3×</button>
+              <button class="btn-zoom" data-zoom="4">4×</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="legend-bar">
+          <div class="legend-tag">
+            <span class="legend-box" style="background: var(--color-fcbk);"></span>
+            <span>FCBK (Legacy Bull's Trench)</span>
+          </div>
+          <div class="legend-tag">
+            <span class="legend-box" style="background: var(--color-cfcbk);"></span>
+            <span>CFCBK (Circular Legacy)</span>
+          </div>
+          <div class="legend-tag">
+            <span class="legend-box" style="background: var(--color-zigzag);"></span>
+            <span>Zigzag (Cleaner Design)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Inspector's Brief & Clean CSV Leaderboard -->
+      <section class="card">
+        <div class="tabs-bar">
+          <button class="btn-tab active" data-tab="tab-brief">Inspector's Brief</button>
+          <button class="btn-tab" data-tab="tab-csv">Leaderboard submission.csv</button>
+          <button class="btn-tab" data-tab="tab-patrol">Farida's Top 20 Patrol</button>
+        </div>
+
+        <!-- Metric strip -->
+        <div class="summary-strip">
+          <div class="summary-card" title="Historical district file benchmark (reference comparison)">
+            <div class="summary-label">2022 Baseline Registry</div>
+            <div class="summary-val">312</div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-label">Detected Kilns</div>
+            <div id="statTotal" class="summary-val">0</div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-label">Candidate Prohibited</div>
+            <div id="statBanned" class="summary-val" style="color: var(--color-fcbk);">0</div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-label">Candidate Zigzag</div>
+            <div id="statZigzag" class="summary-val" style="color: var(--color-zigzag);">0</div>
+          </div>
+        </div>
+
+        <!-- TAB 1: Inspector's Brief -->
+        <div id="tab-brief" class="tab-content active">
+          <div class="brief-paper">
+            <div class="brief-topline">
+              <span class="brief-district-tag" id="briefTileTitle">Tile: Awaiting Tile Ingestion</span>
+              <span id="badgeStatus" class="badge-status clean">Idle</span>
+            </div>
+
+            <div id="verdictCallout" class="verdict-callout clean">
+              <div class="verdict-callout-icon">○</div>
+              <div id="verdictText">Drop or select image tile(s) to run detection and evaluate compliance against clean kiln mandates.</div>
+            </div>
+
+            <div>
+              <div class="brief-section-title">Orbital Footprint & Detections (Active Tile)</div>
+              <div class="brief-detections-list" id="briefDetectionsList">
+                <div style="font-size:11.5px; color:var(--text-muted); font-style:italic;">No image analyzed yet.</div>
+              </div>
+            </div>
+
+            <div>
+              <div class="brief-section-title">Field Staff Routing Strategy</div>
+              <div style="font-size: 11.5px; color: var(--text); line-height: 1.5;" id="briefFieldAdvice">
+                Load satellite tiles to inspect enforcement directives and inspection priorities.
+              </div>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button class="btn-action" id="btnCopyBrief">Copy Brief</button>
+            <button class="btn-action primary" id="btnDownloadGeoJSON">Export GeoJSON Brief</button>
+          </div>
+        </div>
+
+        <!-- TAB 2: Leaderboard CSV Output -->
+        <div id="tab-csv" class="tab-content">
+          <div class="csv-container">
+            <div class="csv-topline">
+              <span>Standard: Normalized (0.0 to 1.0) · 4 Rotated Corner Points</span>
+              <span id="csvRowsCount" style="font-family:'JetBrains Mono'; font-weight:600;">0 detection rows</span>
+            </div>
+
+            <div class="csv-table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>tile_id</th>
+                    <th>class</th>
+                    <th>x1,y1</th>
+                    <th>x2,y2</th>
+                    <th>x3,y3</th>
+                    <th>x4,y4</th>
+                    <th>score</th>
+                  </tr>
+                </thead>
+                <tbody id="csvTableBody">
+                  <tr>
+                    <td colspan="7" style="text-align:center; color:var(--text-muted); padding:16px;">No detections recorded. Upload tiles to generate rows.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div>
+              <div class="brief-section-title">Aggregated submission.csv String</div>
+              <div class="csv-raw-block" id="csvRawOutput">tile_id,class,x1,y1,x2,y2,x3,y3,x4,y4,score</div>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button class="btn-action" id="btnCopyCSV">Copy CSV String</button>
+            <button class="btn-action primary" id="btnDownloadCSV">Download submission.csv</button>
+          </div>
+        </div>
+
+        <!-- TAB 3: Top 20 Priority Visits -->
+        <div id="tab-patrol" class="tab-content">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <span style="font-size: 11.5px; font-weight: 600; color: var(--text);">Inspector Farida Khan — Priority Enforcement Schedule</span>
+            <span id="patrolSourceStatus" style="font-size: 10.5px; font-family: 'JetBrains Mono', monospace; padding: 2px 7px; border-radius: 3px; background: var(--surface-hover); color: var(--text-muted);">Source: Initializing...</span>
+          </div>
+          <div class="patrol-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Tile ID</th>
+                  <th>Kiln Type</th>
+                  <th>Score</th>
+                  <th>Reason for Visit</th>
+                </tr>
+              </thead>
+              <tbody id="patrolTableBody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+          <div class="action-row">
+            <span style="font-size: 11px; color: var(--text-muted);">Priority ordered by violation severity and 1km proximity clustering</span>
+            <button class="btn-action" id="btnExportPatrol">Export Route List (.txt)</button>
+          </div>
+        </div>
+
+        <!-- API Endpoint Configuration -->
+        <div class="endpoint-bar">
+          <span>Inference Backend:</span>
+          <input type="text" id="backendUrl" class="endpoint-input" value="" placeholder="http://127.0.0.1:8000/predict or https://your-space.hf.space/predict">
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const THEME = {
+      FCBK: { stroke: "#c94a3e", fill: "rgba(201, 74, 62, 0.22)", dot: "#c94a3e", label: "FCBK (Bull's Trench)" },
+      CFCBK: { stroke: "#c87625", fill: "rgba(200, 118, 37, 0.22)", dot: "#c87625", label: "CFCBK (Circular)" },
+      Zigzag: { stroke: "#256644", fill: "rgba(37, 102, 68, 0.22)", dot: "#256644", label: "Zigzag (Clean)" }
+    };
+
+    const canvas = document.getElementById("satCanvas");
+    const ctx = canvas.getContext("2d");
+    const coordTag = document.getElementById("coordTag");
+    const statTotal = document.getElementById("statTotal");
+    const statBanned = document.getElementById("statBanned");
+    const statZigzag = document.getElementById("statZigzag");
+    const patrolTableBody = document.getElementById("patrolTableBody");
+
+    const briefTileTitle = document.getElementById("briefTileTitle");
+    const badgeStatus = document.getElementById("badgeStatus");
+    const verdictCallout = document.getElementById("verdictCallout");
+    const verdictText = document.getElementById("verdictText");
+    const briefDetectionsList = document.getElementById("briefDetectionsList");
+    const briefFieldAdvice = document.getElementById("briefFieldAdvice");
+
+    const csvTableBody = document.getElementById("csvTableBody");
+    const csvRawOutput = document.getElementById("csvRawOutput");
+    const csvRowsCount = document.getElementById("csvRowsCount");
+    const tileSelect = document.getElementById("tileSelect");
+    const speedMetric = document.getElementById("speedMetric");
+    const dropArea = document.getElementById("dropArea");
+
+    // Multi-file state: Map of tileId -> { img: HTMLImageElement, detections: [...], error: null, inferenceMs: null }
+    const loadedTiles = new Map();
+    let currentTileId = null;
+
+    function initPlaceholder() {
+      ctx.fillStyle = "#dfdacd";
+      ctx.fillRect(0, 0, 128, 128);
+      ctx.fillStyle = "#646a62";
+      ctx.font = "10px Inter, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("128×128 Tile", 64, 68);
+    }
+    initPlaceholder();
+
+    function normToPx(normPts) {
+      return normPts.map(v => v * 128);
+    }
+
+    // Accepts either nested 4-corner pairs [[x, y], ...] or a flat 8-number array.
+    // Preserves already-normalized coordinates in [0, 1] without dividing by 128.
+    function parsePoints(points) {
+      if (!points || !points.length) return [];
+      const flat = Array.isArray(points[0]) ? points.flat() : points;
+      const numeric = flat.map(Number).filter(v => typeof v === 'number' && !isNaN(v) && isFinite(v));
+      if (numeric.length < 8) return [];
+      const isPixel = numeric.some(v => v > 1.5);
+      return numeric.slice(0, 8).map(v => isPixel ? Number((v / 128).toFixed(6)) : Number(Number(v).toFixed(6)));
+    }
+
+    // Backward-compatibility alias
+    function pxToNorm(pts) {
+      return parsePoints(pts);
+    }
+
+    function getBaseApiUrl() {
+      const inputEl = document.getElementById("backendUrl");
+      let endpoint = inputEl ? inputEl.value.trim() : "";
+      if (!endpoint) return "";
+      return endpoint.replace(/\/predict\/?$/i, "");
+    }
+
+    function initBackendEndpoint() {
+      const inputEl = document.getElementById("backendUrl");
+      if (!inputEl) return;
+
+      // 1. Query parameter override (?api=... or ?backend=...)
+      try {
+        const urlParams = new URLSearchParams(window.location.search);
+        const paramUrl = urlParams.get("api") || urlParams.get("backend");
+        if (paramUrl) {
+          inputEl.value = paramUrl;
+          try { localStorage.setItem("chimney_backend_url", paramUrl); } catch (_) {}
+          return;
+        }
+      } catch (_) {}
+
+      // 2. LocalStorage persistent preference
+      try {
+        const saved = localStorage.getItem("chimney_backend_url");
+        if (saved) {
+          inputEl.value = saved;
+          return;
+        }
+      } catch (_) {}
+
+      // 3. Fallback based on host environment
+      const isLocal = window.location.hostname === "localhost" ||
+                      window.location.hostname === "127.0.0.1" ||
+                      window.location.protocol === "file:" ||
+                      !window.location.hostname;
+
+      if (isLocal) {
+        inputEl.value = "http://127.0.0.1:8000/predict";
+      } else {
+        inputEl.value = "";
+      }
+    }
+    initBackendEndpoint();
+
+    function renderCanvas() {
+      if (!currentTileId || !loadedTiles.has(currentTileId)) return;
+      const { img, detections } = loadedTiles.get(currentTileId);
+
+      ctx.clearRect(0, 0, 128, 128);
+      ctx.drawImage(img, 0, 0);
+
+      const visible = detections.filter(d => d.score >= 0.10);
+
+      visible.forEach(det => {
+        if (!det.norm || det.norm.length < 8) return;
+        const pts = normToPx(det.norm);
+        const style = THEME[det.class] || { stroke: "#3b82f6", fill: "rgba(59,130,246,0.2)" };
+
+        ctx.strokeStyle = style.stroke;
+        ctx.fillStyle = style.fill;
+        ctx.lineWidth = 1.5;
+
+        ctx.beginPath();
+        ctx.moveTo(pts[0], pts[1]);
+        ctx.lineTo(pts[2], pts[3]);
+        ctx.lineTo(pts[4], pts[5]);
+        ctx.lineTo(pts[6], pts[7]);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#ffffff";
+        for (let i = 0; i < 8; i += 2) {
+          ctx.fillRect(pts[i] - 1.5, pts[i + 1] - 1.5, 3, 3);
+        }
+
+        const label = `${det.class} ${(det.score * 100).toFixed(0)}%`;
+        ctx.font = "8.5px 'JetBrains Mono', monospace";
+        const textW = ctx.measureText(label).width;
+
+        ctx.fillStyle = style.stroke;
+        ctx.fillRect(pts[0], Math.max(9, pts[1] - 11), textW + 4, 11);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.textAlign = "left";
+        ctx.fillText(label, pts[0] + 2, Math.max(17, pts[1] - 2));
+      });
+    }
+
+    function updateCSVOutputs() {
+      let csv = "tile_id,class,x1,y1,x2,y2,x3,y3,x4,y4,score\n";
+      let totalRows = 0;
+      let tableRowsHtml = "";
+
+      for (const [tileId, data] of loadedTiles.entries()) {
+        data.detections.forEach(d => {
+          if (!d.norm || d.norm.length < 8) return;
+          totalRows++;
+          const [x1, y1, x2, y2, x3, y3, x4, y4] = d.norm;
+          const safeId = tileId.includes(',') ? `"${tileId.replace(/"/g, '""')}"` : tileId;
+          csv += `${safeId},${d.class},${x1.toFixed(3)},${y1.toFixed(3)},${x2.toFixed(3)},${y2.toFixed(3)},${x3.toFixed(3)},${y3.toFixed(3)},${x4.toFixed(3)},${y4.toFixed(3)},${d.score.toFixed(2)}\n`;
+
+          tableRowsHtml += `
+            <tr>
+              <td>${tileId}</td>
+              <td style="color:${THEME[d.class]?.dot || '#000'}; font-weight:600;">${d.class}</td>
+              <td>${x1.toFixed(3)}, ${y1.toFixed(3)}</td>
+              <td>${x2.toFixed(3)}, ${y2.toFixed(3)}</td>
+              <td>${x3.toFixed(3)}, ${y3.toFixed(3)}</td>
+              <td>${x4.toFixed(3)}, ${y4.toFixed(3)}</td>
+              <td><strong>${d.score.toFixed(2)}</strong></td>
+            </tr>
+          `;
+        });
+      }
+
+      if (totalRows === 0) {
+        csvRowsCount.innerText = "0 detection rows";
+        csvTableBody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--text-muted); padding:16px;">No detections recorded across ingested tiles.</td></tr>`;
+        csvRawOutput.innerText = "tile_id,class,x1,y1,x2,y2,x3,y3,x4,y4,score";
+        return;
+      }
+
+      csvRowsCount.innerText = `${totalRows} detection row(s) across ${loadedTiles.size} tile(s)`;
+      csvTableBody.innerHTML = tableRowsHtml;
+      csvRawOutput.innerText = csv;
+    }
+
+    function updateInspectorBrief() {
+      if (!currentTileId || !loadedTiles.has(currentTileId)) return;
+      const tileData = loadedTiles.get(currentTileId);
+      const { detections, error } = tileData;
+
+      briefTileTitle.innerText = `Tile: ${currentTileId} · Census Audit`;
+
+      if (error) {
+        statTotal.innerText = "0";
+        statBanned.innerText = "0";
+        statZigzag.innerText = "0";
+        badgeStatus.className = "badge-status violation";
+        badgeStatus.innerText = "API Error";
+
+        verdictCallout.className = "verdict-callout violation";
+        verdictCallout.querySelector(".verdict-callout-icon").innerText = "⚠";
+        verdictText.innerHTML = `<strong>Inference Error:</strong> ${error}`;
+
+        briefFieldAdvice.innerHTML = `Backend returned an error for this tile. Check server logs or verify tile conforms to Sentinel-2 specifications (128×128).`;
+        briefDetectionsList.innerHTML = `<div style="font-size:11.5px; color:var(--color-fcbk);">Error: ${error}</div>`;
+        return;
+      }
+
+      const valid = (detections || []).filter(d => d.score >= 0.10);
+      const fcbk = valid.filter(d => d.class === "FCBK").length;
+      const cfcbk = valid.filter(d => d.class === "CFCBK").length;
+      const zigzag = valid.filter(d => d.class === "Zigzag").length;
+      const banned = fcbk + cfcbk;
+
+      statTotal.innerText = valid.length;
+      statBanned.innerText = banned;
+      statZigzag.innerText = zigzag;
+
+      if (banned > 0) {
+        badgeStatus.className = "badge-status violation";
+        badgeStatus.innerText = "Candidate Legacy Kiln Flagged";
+
+        verdictCallout.className = "verdict-callout violation";
+        verdictCallout.querySelector(".verdict-callout-icon").innerText = "⚠";
+        verdictText.innerHTML = `<strong>Ground Inspection Recommended:</strong> Model detected ${banned} candidate legacy kiln structure(s) (${fcbk} FCBK, ${cfcbk} CFCBK). Aerial footprint suggests legacy geometry; physical ground inspection recommended to verify operational status and compliance.`;
+
+        briefFieldAdvice.innerHTML = `Sector exhibits candidate heavy emissions geometry. Ground verification recommended before the winter inversion window. Note: satellite predictions require physical audit to confirm operating status.`;
+      } else if (zigzag > 0) {
+        badgeStatus.className = "badge-status compliant";
+        badgeStatus.innerText = "Candidate Zigzag Geometry";
+
+        verdictCallout.className = "verdict-callout compliant";
+        verdictCallout.querySelector(".verdict-callout-icon").innerText = "✓";
+        verdictText.innerHTML = `<strong>Candidate Clean Design:</strong> Model detected ${zigzag} candidate kiln structure(s) exhibiting rectangular zig-zag geometry. Physical inspection recommended to verify operational compliance.`;
+
+        briefFieldAdvice.innerHTML = `Unit footprint matches converted zig-zag geometry. Routine spot-check recommended.`;
+      } else {
+        badgeStatus.className = "badge-status clean";
+        badgeStatus.innerText = "No Kilns Detected";
+
+        verdictCallout.className = "verdict-callout clean";
+        verdictCallout.querySelector(".verdict-callout-icon").innerText = "○";
+        verdictText.innerHTML = `<strong>Kiln-Free Sector:</strong> No kiln chimney or brick firing activity detected within this 128×128 Sentinel-2 terrain patch at confidence threshold ≥ 0.10.`;
+
+        briefFieldAdvice.innerHTML = `No ground action required based on current orbital imagery. Re-survey during next pass.`;
+      }
+
+      if (valid.length === 0) {
+        briefDetectionsList.innerHTML = `<div style="font-size:11.5px; color:var(--text-muted); font-style:italic;">No kiln structures detected in this sector.</div>`;
+      } else {
+        briefDetectionsList.innerHTML = valid.map(d => {
+          const color = THEME[d.class]?.dot || "#000";
+          return `
+            <div class="detection-row">
+              <div class="detection-left">
+                <span class="dot-indicator" style="background:${color};"></span>
+                <span class="detection-name">${THEME[d.class]?.label || d.class}</span>
+                <span class="detection-dim">~12×6 px footprint</span>
+              </div>
+              <span class="detection-conf">${(d.score * 100).toFixed(0)}% conf</span>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    function selectTile(tileId) {
+      if (!loadedTiles.has(tileId)) return;
+      currentTileId = tileId;
+      coordTag.innerText = `Tile ID: ${currentTileId}`;
+      tileSelect.value = tileId;
+      if (speedMetric) {
+        const tileData = loadedTiles.get(tileId);
+        if (tileData && typeof tileData.inferenceMs === "number") {
+          speedMetric.innerText = `Inference: ${tileData.inferenceMs.toFixed(1)} ms`;
+        } else if (tileData && tileData.error) {
+          speedMetric.innerText = `Inference: Failed`;
+        } else {
+          speedMetric.innerText = `Inference: Idle`;
+        }
+      }
+      renderCanvas();
+      updateInspectorBrief();
+    }
+
+    tileSelect.addEventListener("change", (e) => {
+      selectTile(e.target.value);
+    });
+
+    let patrolRecords = [
+      { rank: 1, kiln_id: "KILN_09212_27.7556_78.8749", class_name: "CFCBK", priority_score: 98.8, action_rationale: "Rare legacy Circular FCBK (high emissions); High-density cluster (9 kilns within 1km); Immediate proximity (39m from neighbor); Confidence 0.92" },
+      { rank: 2, kiln_id: "KILN_01991_24.0283_72.2972", class_name: "CFCBK", priority_score: 98.5, action_rationale: "Rare legacy Circular FCBK (high emissions); High-density cluster (7 kilns within 1km); Immediate proximity (232m from neighbor); Confidence 0.90" },
+      { rank: 3, kiln_id: "KILN_05067_25.8291_80.5897", class_name: "CFCBK", priority_score: 98.0, action_rationale: "Rare legacy Circular FCBK (high emissions); High-density cluster (5 kilns within 1km); Immediate proximity (205m from neighbor); Confidence 0.87" },
+      { rank: 4, kiln_id: "KILN_05624_26.0258_83.5250", class_name: "CFCBK", priority_score: 98.0, action_rationale: "Rare legacy Circular FCBK (high emissions); High-density cluster (8 kilns within 1km); Immediate proximity (68m from neighbor); Confidence 0.86" },
+      { rank: 5, kiln_id: "KILN_07003_26.4757_83.3661", class_name: "CFCBK", priority_score: 97.9, action_rationale: "Rare legacy Circular FCBK (high emissions); High-density cluster (5 kilns within 1km); Immediate proximity (1m from neighbor); Confidence 0.86" },
+      { rank: 6, kiln_id: "KILN_09217_27.7556_78.8783", class_name: "CFCBK", priority_score: 97.9, action_rationale: "Rare legacy Circular FCBK (high emissions); High-density cluster (9 kilns within 1km); Immediate proximity (39m from neighbor); Confidence 0.86" },
+      { rank: 7, kiln_id: "KILN_03705_25.3291_81.8573", class_name: "CFCBK", priority_score: 97.4, action_rationale: "Rare legacy Circular FCBK (high emissions); High-density cluster (9 kilns within 1km); Immediate proximity (216m from neighbor); Confidence 0.83" },
+      { rank: 8, kiln_id: "KILN_06175_26.1879_79.8249", class_name: "CFCBK", priority_score: 97.3, action_rationale: "Rare legacy Circular FCBK (high emissions); High-density cluster (7 kilns within 1km); Immediate proximity (4m from neighbor); Confidence 0.82" },
+      { rank: 9, kiln_id: "KILN_09211_27.7556_78.8661", class_name: "CFCBK", priority_score: 97.3, action_rationale: "Rare legacy Circular FCBK (high emissions); High-density cluster (9 kilns within 1km); Immediate proximity (102m from neighbor); Confidence 0.82" },
+      { rank: 10, kiln_id: "KILN_04060_25.4746_81.9213", class_name: "CFCBK", priority_score: 96.6, action_rationale: "Rare legacy Circular FCBK (high emissions); High-density cluster (7 kilns within 1km); Immediate proximity (166m from neighbor); Confidence 0.77" },
+      { rank: 11, kiln_id: "KILN_09214_27.7556_78.8715", class_name: "CFCBK", priority_score: 96.6, action_rationale: "Rare legacy Circular FCBK (high emissions); High-density cluster (9 kilns within 1km); Immediate proximity (130m from neighbor); Confidence 0.76" },
+      { rank: 12, kiln_id: "KILN_07519_26.7029_82.0232", class_name: "CFCBK", priority_score: 96.5, action_rationale: "Rare legacy Circular FCBK (high emissions); High-density cluster (7 kilns within 1km); Immediate proximity (66m from neighbor); Confidence 0.76" },
+      { rank: 13, kiln_id: "KILN_09743_27.9942_78.1340", class_name: "CFCBK", priority_score: 96.3, action_rationale: "Rare legacy Circular FCBK (high emissions); High-density cluster (6 kilns within 1km); Immediate proximity (116m from neighbor); Confidence 0.75" },
+      { rank: 14, kiln_id: "KILN_01990_24.0283_72.2937", class_name: "CFCBK", priority_score: 96.1, action_rationale: "Rare legacy Circular FCBK (high emissions); High-density cluster (7 kilns within 1km); Immediate proximity (232m from neighbor); Confidence 0.73" },
+      { rank: 15, kiln_id: "KILN_08226_27.1895_78.0069", class_name: "CFCBK", priority_score: 95.8, action_rationale: "Rare legacy Circular FCBK (high emissions); High-density cluster (5 kilns within 1km); Immediate proximity (24m from neighbor); Confidence 0.72" },
+      { rank: 16, kiln_id: "KILN_04113_25.4984_81.8705", class_name: "CFCBK", priority_score: 95.7, action_rationale: "Rare legacy Circular FCBK (high emissions); High-density cluster (6 kilns within 1km); Immediate proximity (193m from neighbor); Confidence 0.71" },
+      { rank: 17, kiln_id: "KILN_03463_25.2635_82.9997", class_name: "CFCBK", priority_score: 95.7, action_rationale: "Rare legacy Circular FCBK (high emissions); High-density cluster (6 kilns within 1km); Immediate proximity (70m from neighbor); Confidence 0.71" },
+      { rank: 18, kiln_id: "KILN_04618_25.6882_85.2281", class_name: "CFCBK", priority_score: 95.7, action_rationale: "Rare legacy Circular FCBK (high emissions); High-density cluster (6 kilns within 1km); Immediate proximity (106m from neighbor); Confidence 0.71" },
+      { rank: 19, kiln_id: "KILN_03704_25.3291_81.8539", class_name: "CFCBK", priority_score: 95.7, action_rationale: "Rare legacy Circular FCBK (high emissions); High-density cluster (8 kilns within 1km); Immediate proximity (216m from neighbor); Confidence 0.71" },
+      { rank: 20, kiln_id: "KILN_09613_27.9179_78.0772", class_name: "CFCBK", priority_score: 95.5, action_rationale: "Rare legacy Circular FCBK (high emissions); High-density cluster (6 kilns within 1km); Immediate proximity (127m from neighbor); Confidence 0.70" }
+    ];
+
+    async function populatePatrolTable() {
+      const baseUrl = getBaseApiUrl();
+      const statusEl = document.getElementById("patrolSourceStatus");
+      let isLive = false;
+
+      if (baseUrl && !baseUrl.includes("demo.local")) {
+        try {
+          const res = await fetch(`${baseUrl}/api/priorities`);
+          if (res.ok) {
+            const data = await res.json();
+            if (data && Array.isArray(data.records) && data.records.length > 0) {
+              patrolRecords = data.records;
+              isLive = true;
+            }
+          }
+        } catch (_) {
+          // Gracefully retain verified audited records
+        }
+      }
+
+      if (statusEl) {
+        statusEl.innerText = isLive ? "Source: Live API (/api/priorities)" : "Source: Offline Audited Benchmark (reports/top20_priority_visits.csv)";
+        statusEl.style.color = isLive ? "var(--color-zigzag)" : "var(--text-muted)";
+      }
+
+      patrolTableBody.innerHTML = patrolRecords.map(item => {
+        const id = item.kiln_id || item.tile;
+        const type = item.class_name || item.type;
+        const score = typeof item.priority_score === "number" ? item.priority_score.toFixed(1) : (item.priority_score || item.score);
+        const reason = item.action_rationale || item.reason;
+        return `
+          <tr>
+            <td style="font-family:'JetBrains Mono'; font-weight:600;">#${item.rank}</td>
+            <td style="font-family:'JetBrains Mono';">${id}</td>
+            <td><span style="color:${THEME[type]?.stroke || '#000'}; font-weight:600;">${type}</span></td>
+            <td style="font-family:'JetBrains Mono';">${score}</td>
+            <td style="font-family:'Inter', sans-serif;">${reason}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+    populatePatrolTable();
+
+    const backendInputEl = document.getElementById("backendUrl");
+    if (backendInputEl) {
+      backendInputEl.addEventListener("input", () => {
+        const val = backendInputEl.value.trim();
+        try {
+          if (val) localStorage.setItem("chimney_backend_url", val);
+        } catch (_) {}
+      });
+      backendInputEl.addEventListener("change", () => {
+        populatePatrolTable();
+      });
+    }
+
+    // User Multi-File Upload & Drag-and-Drop Pipeline
+    async function handleFiles(files) {
+      if (!files || files.length === 0) return;
+
+      const endpoint = document.getElementById("backendUrl").value.trim();
+      if (!endpoint) {
+        verdictCallout.className = "verdict-callout violation";
+        verdictCallout.querySelector(".verdict-callout-icon").innerText = "ℹ";
+        verdictText.innerHTML = `<strong>Backend API Required:</strong> Please configure your backend API URL in the <em>Inference Backend</em> field below (e.g. <code>https://your-space.hf.space/predict</code>), or enter <code>demo.local</code> to explore with simulated detections.`;
+        badgeStatus.className = "badge-status violation";
+        badgeStatus.innerText = "Backend Unset";
+        return;
+      }
+      const isDemo = endpoint.includes("demo.local");
+
+      // Reachability probe if not in demo mode
+      if (!isDemo) {
+        const baseUrl = getBaseApiUrl();
+        try {
+          const probe = await fetch(`${baseUrl}/health`, { method: "GET" });
+          if (!probe.ok) {
+            console.warn(`Health check returned status ${probe.status}`);
+          }
+        } catch (netErr) {
+          console.warn("Backend pre-flight health probe failed:", netErr);
+          verdictCallout.className = "verdict-callout violation";
+          verdictCallout.querySelector(".verdict-callout-icon").innerText = "⚠";
+          verdictText.innerHTML = `<strong>Backend Offline Warning:</strong> Could not reach backend at <code>${endpoint}</code>. Ensure the server is running (e.g. <code>py -3.12 -m uvicorn src.server:app --port 8000</code>).`;
+          badgeStatus.className = "badge-status violation";
+          badgeStatus.innerText = "Backend Offline";
+        }
+      }
+
+      tileSelect.innerHTML = "";
+      loadedTiles.clear();
+      if (speedMetric) speedMetric.innerText = "Inference: Processing...";
+
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        const tileId = file.name.replace(/\.[^/.]+$/, "");
+
+        const img = new Image();
+        img.src = URL.createObjectURL(file);
+        await new Promise(r => img.onload = r);
+
+        let detections = [];
+        let tileError = null;
+        let inferenceMs = null;
+
+        if (isDemo) {
+          inferenceMs = 11.2;
+          // Demo pattern: Alternate between FCBK, Zigzag, and clean tiles
+          if (i % 3 === 0) {
+            detections = [{ class: "FCBK", score: 0.86, norm: [0.35, 0.38, 0.65, 0.44, 0.60, 0.68, 0.30, 0.62] }];
+          } else if (i % 3 === 1) {
+            detections = [{ class: "Zigzag", score: 0.91, norm: [0.20, 0.25, 0.50, 0.25, 0.50, 0.55, 0.20, 0.55] }];
+          } else {
+            detections = [];
+          }
+        } else {
+          const fd = new FormData();
+          fd.append("file", file);
+          try {
+            verdictText.innerText = `Querying inference for ${tileId} (${i + 1}/${files.length})...`;
+            const res = await fetch(endpoint, { method: "POST", body: fd });
+            if (!res.ok) {
+              let detailMsg = `HTTP ${res.status} (${res.statusText || 'Error'})`;
+              try {
+                const errData = await res.json();
+                if (errData && errData.detail) {
+                  detailMsg = typeof errData.detail === "string" ? errData.detail : JSON.stringify(errData.detail);
+                }
+              } catch (_) {}
+              throw new Error(detailMsg);
+            }
+            const data = await res.json();
+            inferenceMs = data.inference_ms;
+            if (speedMetric && typeof inferenceMs === "number") {
+              speedMetric.innerText = `Inference: ${inferenceMs.toFixed(1)} ms / tile`;
+            }
+            detections = (data.detections || []).map(d => ({
+              class: d.class,
+              score: d.confidence !== undefined ? d.confidence : (d.score || 0),
+              norm: parsePoints(d.points || d.norm)
+            }));
+          } catch (err) {
+            console.error(`Inference failed on ${tileId}:`, err);
+            tileError = (err.name === 'TypeError' || String(err.message).includes('fetch'))
+              ? `Could not reach backend at ${endpoint}. Ensure FastAPI server is running.`
+              : err.message;
+          }
+        }
+
+        loadedTiles.set(tileId, { img, detections, error: tileError, inferenceMs });
+
+        const opt = document.createElement("option");
+        opt.value = tileId;
+        opt.innerText = tileError
+          ? `${tileId} (Error: ${tileError.substring(0, 20)}...)`
+          : `${tileId} (${detections.length} kiln${detections.length === 1 ? '' : 's'})`;
+        tileSelect.appendChild(opt);
+      }
+
+      updateCSVOutputs();
+
+      // Display the first loaded tile by default
+      const firstTile = files[0].name.replace(/\.[^/.]+$/, "");
+      selectTile(firstTile);
+    }
+
+    const fileInputEl = document.getElementById("fileInput");
+    if (fileInputEl) {
+      fileInputEl.addEventListener("change", (e) => {
+        handleFiles(Array.from(e.target.files));
+        fileInputEl.value = "";
+      });
+    }
+
+    if (dropArea) {
+      ['dragenter', 'dragover'].forEach(name => {
+        dropArea.addEventListener(name, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropArea.classList.add("dragover");
+        }, false);
+      });
+      ['dragleave', 'drop'].forEach(name => {
+        dropArea.addEventListener(name, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropArea.classList.remove("dragover");
+        }, false);
+      });
+      dropArea.addEventListener("drop", (e) => {
+        const dt = e.dataTransfer;
+        if (dt && dt.files && dt.files.length > 0) {
+          handleFiles(Array.from(dt.files));
+        }
+      }, false);
+    }
+
+    document.querySelectorAll(".btn-zoom").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".btn-zoom").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const z = parseInt(btn.dataset.zoom, 10);
+        canvas.style.width = (128 * z) + "px";
+        canvas.style.height = (128 * z) + "px";
+      });
+    });
+
+    document.querySelectorAll(".btn-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".btn-tab").forEach(t => t.classList.remove("active"));
+        document.querySelectorAll(".tab-content").forEach(c => c.classList.remove("active"));
+        tab.classList.add("active");
+        document.getElementById(tab.dataset.tab).classList.add("active");
+      });
+    });
+
+    document.getElementById("btnCopyBrief").addEventListener("click", () => {
+      const textToCopy = `INSPECTOR'S BRIEF - TILE ${currentTileId}\nStatus: ${badgeStatus.innerText}\nVerdict: ${verdictText.innerText}\nRouting: ${briefFieldAdvice.innerText}`;
+      navigator.clipboard.writeText(textToCopy);
+      alert("Inspector's Brief copied to clipboard.");
+    });
+
+    document.getElementById("btnCopyCSV").addEventListener("click", () => {
+      navigator.clipboard.writeText(csvRawOutput.innerText);
+      alert("Raw CSV string copied to clipboard.");
+    });
+
+    document.getElementById("btnDownloadCSV").addEventListener("click", () => {
+      const blob = new Blob([csvRawOutput.innerText], { type: "text/csv;charset=utf-8;" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "submission.csv";
+      link.click();
+    });
+
+    function tileToWGS84(tileId, normPts) {
+      if (!tileId || !normPts || normPts.length < 8) return null;
+      // Match pattern like "21.0635_72.8972"
+      const match = tileId.match(/^([+-]?\d+(?:\.\d+)?)[_,-]([+-]?\d+(?:\.\d+)?)$/);
+      if (!match) return null;
+      const tileLat = parseFloat(match[1]);
+      const tileLon = parseFloat(match[2]);
+      if (isNaN(tileLat) || isNaN(tileLon)) return null;
+
+      // Geodetic constants for Sentinel-2 10m/px tile (128x128px = 1280m)
+      const METERS_PER_DEG_LAT = 111320.0;
+      const TILE_METERS = 1280.0;
+      const dLat = TILE_METERS / METERS_PER_DEG_LAT;
+      const mPerDegLon = METERS_PER_DEG_LAT * Math.cos(tileLat * Math.PI / 180.0);
+      const dLon = TILE_METERS / Math.max(mPerDegLon, 1e-4);
+
+      // Return [lon, lat] closed polygon in WGS84
+      const ring = [];
+      for (let i = 0; i < 8; i += 2) {
+        const lon = tileLon + (normPts[i] * dLon);
+        const lat = tileLat - (normPts[i + 1] * dLat);
+        ring.push([Number(lon.toFixed(7)), Number(lat.toFixed(7))]);
+      }
+      ring.push(ring[0]); // Close ring
+      return ring;
+    }
+
+    document.getElementById("btnDownloadGeoJSON").addEventListener("click", () => {
+      if (!currentTileId || !loadedTiles.has(currentTileId)) return;
+      const { detections } = loadedTiles.get(currentTileId);
+
+      const validDets = (detections || []).filter(d => d.norm && d.norm.length >= 8);
+      if (validDets.length === 0) {
+        alert("No valid detections on active tile to export.");
+        return;
+      }
+
+      // Check if tile has verifiable geographic coordinates
+      const firstWgs = tileToWGS84(currentTileId, validDets[0].norm);
+      if (!firstWgs) {
+        alert(`Geospatial Export Unavailable:\nTile ID "${currentTileId}" does not encode Sentinel-2 geographic coordinates ({latitude}_{longitude}).\n\nPer hackathon geospatial standards, GeoJSON export requires verified georeferenced coordinates to avoid generating false coordinates in the ocean.`);
+        return;
+      }
+
+      const features = validDets.map((d, i) => {
+        const coords = tileToWGS84(currentTileId, d.norm);
+        return {
+          type: "Feature",
+          id: i + 1,
+          properties: {
+            tile_id: currentTileId,
+            class: d.class,
+            confidence: d.score,
+            status: d.class === "Zigzag" ? "Candidate Compliant" : "Candidate Prohibited",
+            coordinate_system: "EPSG:4326 (WGS84)"
+          },
+          geometry: {
+            type: "Polygon",
+            coordinates: [coords]
+          }
+        };
+      });
+
+      const geojson = {
+        type: "FeatureCollection",
+        crs: {
+          type: "name",
+          properties: { name: "urn:ogc:def:crs:OGC:1.3:CRS84" }
+        },
+        features: features
+      };
+
+      const blob = new Blob([JSON.stringify(geojson, null, 2)], { type: "application/geo+json" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = `brief_${currentTileId.replace(/[^a-zA-Z0-9_.-]/g, "_")}.geojson`;
+      link.click();
+    });
+
+    document.getElementById("btnExportPatrol").addEventListener("click", () => {
+      let txt = "INSPECTOR FARIDA'S TOP 20 FIELD PATROL ROUTE\nDistrict: Indo-Gangetic Plain Audited Inventory\n\n";
+      patrolRecords.forEach(r => {
+        const id = r.kiln_id || r.tile;
+        const cls = r.class_name || r.type;
+        const score = typeof r.priority_score === "number" ? r.priority_score.toFixed(1) : (r.priority_score || r.score);
+        const reason = r.action_rationale || r.reason;
+        txt += `${r.rank}. ${id} - ${cls} (Priority: ${score})\n   ${reason}\n\n`;
+      });
+      const blob = new Blob([txt], { type: "text/plain" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "farida_patrol_route.txt";
+      link.click();
+    });
+  </script>
+</body>
+</html>

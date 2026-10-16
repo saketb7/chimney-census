@@ -1,0 +1,16 @@
+# YOLO-OBB Dataset Configuration for Chimney Census
+# 128x128 Sentinel-2 RGB satellite imagery (10m/px)
+
+path: C:/Users/Namish/Desktop/Overclock/data/dataset
+train: train/images
+val: val/images
+test: test/images
+
+# Number of classes
+nc: 3
+
+# Class names mapping (alphabetical order as defined in dataset)
+names:
+  0: CFCBK   # Circular FCBK (circular ring, rare critical class)
+  1: FCBK    # Fixed Chimney Bull's Trench (oval ring)
+  2: Zigzag  # Zigzag design (neat rectangle)

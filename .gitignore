@@ -1,0 +1,57 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# IDE & Editor configurations
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Operating System artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs & temporary run files
+*.log
+*.tmp
+*.bak
+
+# Large dataset image folders
+data/dataset/
+data/real_vis/
+
+# Standalone PyTorch checkpoints (prevent committing baseline or temporary downloads)
+*.pt
+
+# Training runs & intermediate checkpoints (exclude 411MB of intermediate run artifacts, retain lightweight best.pt)
+runs/*
+!runs/obb/
+runs/obb/*
+!runs/obb/runs/
+runs/obb/runs/*
+!runs/obb/runs/train/
+runs/obb/runs/train/*
+!runs/obb/runs/train/yolov8n_obb_20epochs/
+runs/obb/runs/train/yolov8n_obb_20epochs/*
+!runs/obb/runs/train/yolov8n_obb_20epochs/weights/
+runs/obb/runs/train/yolov8n_obb_20epochs/weights/*
+!runs/obb/runs/train/yolov8n_obb_20epochs/weights/best.pt
+
+# Testing and Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Deployment & Vercel
+.vercel/
