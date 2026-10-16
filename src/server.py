@@ -121,17 +121,6 @@ app = FastAPI(
 )
 
 
-from fastapi.middleware.cors import CORSMiddleware
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=[
-        "https://chimney-census.vercel.app",
-    ],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
 
 
 # Configure CORS safely for public deployment
@@ -141,16 +130,13 @@ if frontend_origins_env:
 else:
     # Safe local development defaults (including 'null' for file:// origin)
     allowed_origins = [
-        "http://localhost:3000",
-        "http://localhost:5173",
-        "http://localhost:8000",
-        "http://127.0.0.1:3000",
-        "http://127.0.0.1:5173",
-        "http://127.0.0.1:8000",
-        "http://localhost:5500",
-        "http://127.0.0.1:5500",
-        "null"
-    ]
+    "https://chimney-census.vercel.app",
+    "http://localhost:3000",
+    "http://localhost:5173",
+    "http://localhost:8000",
+    "http://127.0.0.1:3000",
+    "http://127.0.0.1:5173",
+]
 
 # Only enable credentials when explicit non-wildcard origins are configured
 use_credentials = "*" not in allowed_origins
