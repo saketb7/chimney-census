@@ -120,6 +120,20 @@ app = FastAPI(
     lifespan=lifespan
 )
 
+
+from fastapi.middleware.cors import CORSMiddleware
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "https://chimney-census.vercel.app",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
 # Configure CORS safely for public deployment
 frontend_origins_env = os.getenv("ALLOWED_ORIGINS", "").strip() or os.getenv("FRONTEND_ORIGINS", "").strip()
 if frontend_origins_env:
